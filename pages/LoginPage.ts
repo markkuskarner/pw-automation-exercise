@@ -10,6 +10,7 @@ export class LoginPage {
   readonly loginEmailField: Locator;
   readonly loginPassField: Locator;
   readonly loginButton: Locator;
+  readonly inccorEmailErrText: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -21,6 +22,7 @@ export class LoginPage {
     this.loginEmailField = page.getByTestId('login-email');
     this.loginPassField = page.getByTestId('login-password');
     this.loginButton = page.getByTestId('login-button');
+    this.inccorEmailErrText = page.getByText('Your email or password is incorrect!')
   }
 
   async open() {

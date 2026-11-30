@@ -18,10 +18,10 @@ test.describe('Login', { tag: '@regression' }, () => {
         await accDeletedPage.assertAccDeletedPageIsVisible();
     });
 
-    test('user cannot login with incorrect credentials', { tag: '@TC3' }, async ({ page, loginPage }) => {
+    test('user cannot login with incorrect credentials', { tag: '@TC3' }, async ({ loginPage }) => {
         await loginPage.loginIntoAccount(faker.internet.email(), faker.internet.password());
 
-        await expect(page.getByText('Your email or password is incorrect!')).toBeVisible();
+        await expect(loginPage.inccorEmailErrText).toBeVisible();
     });
 
     test('logged-in user can log out', { tag: '@TC4' }, async ({ loginPage, mainPage, createdUser }) => {
