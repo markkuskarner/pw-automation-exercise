@@ -313,8 +313,8 @@ test.describe('Cart', { tag: '@regression' }, () => {
         const products: { name: string; price: string }[] = [];
 
         for(const product of allProducts) { 
-            const productName = await product.locator('.productinfo p').textContent();
-            const productPrice = await product.locator('.productinfo h2').textContent();
+            const productName = await product.locator(productsPage.productName).textContent();
+            const productPrice = await product.locator(productsPage.productPrice).textContent();
             products.push({name : productName!, price : productPrice!});
 
             await productsPage.addToCart(product);
@@ -327,9 +327,9 @@ test.describe('Cart', { tag: '@regression' }, () => {
 
         for(const product of products){
             const productRow = cartPage.productRow(product.name);
-            await expect(productRow.locator('.cart_price')).toHaveText(product.price);
-            await expect(productRow.locator('.cart_quantity')).toHaveText('1');
-            await expect(productRow.locator('.cart_total')).toHaveText(product.price);
+            await expect(productRow.locator(cartPage.productPrice)).toHaveText(product.price);
+            await expect(productRow.locator(cartPage.productQuantity)).toHaveText('1');
+            await expect(productRow.locator(cartPage.productTotal)).toHaveText(product.price);
 
         }
 
