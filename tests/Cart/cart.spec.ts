@@ -305,4 +305,37 @@ test.describe('Cart', { tag: '@regression' }, () => {
         await accDeletedPage.assertAccDeletedPageIsVisible();
         await accDeletedPage.contButton.click();
     });
+      test('user can add all available products to cart', { tag: ['@TC27'] }, async ({ mainPage, productsPage, cartPage }) => {
+        test.slow();
+        await mainPage.productsButton.click(); 
+        
+        const allProducts = await productsPage.productList.all();
+        const products: { name: string; price: string }[] = [];
+
+        for(const product of allProducts) { 
+            const productName = await product.locator('.productinfo p').textContent();
+            const productPrice = await product.locator('.productinfo h2').textContent();
+            products.push({name : productName!, price : productPrice!});
+
+            await productsPage.addToCart(product);
+            await productsPage.clickContinueShoppingButton();
+        }
+        expect(products.length).toBeGreaterThan(0);
+        await productsPage.cartButton.click();
+        
+        await expect(cartPage.cartRows).toHaveCount(products.length);
+
+        for(const product of products){
+            const productRow = cartPage.productRow(product.name);
+            await expect(productRow.locator('.cart_price')).toHaveText(product.price);
+            await expect(productRow.locator('.cart_quantity')).toHaveText('1');
+            await expect(productRow.locator('.cart_total')).toHaveText(product.price);
+
+        }
+
+
+
+        
+    });
+    
 });
