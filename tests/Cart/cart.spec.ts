@@ -22,13 +22,13 @@ test.describe('Cart', { tag: '@regression' }, () => {
         await mainPage.productsButton.click();
 
         const firstProductName = await productsPage.firstProductName.textContent();
-        const secondProductName = await productsPage.secondProductName.textContent();
+        const lastProductName = await productsPage.lastProductName.textContent();
         const firstProductPrice = await productsPage.firstProductPrice.textContent();
-        const secondProductPrice = await productsPage.secondProductPrice.textContent();
+        const lastProductPrice = await productsPage.lastProductPrice.textContent();
 
         await productsPage.addToCart(productsPage.firstProduct);
         await productsPage.clickContinueShoppingButton();
-        await productsPage.addToCart(productsPage.secondProduct);
+        await productsPage.addToCart(productsPage.lastProduct);
 
         await productsPage.viewCartButton.click();
         await expect(cartPage.cartRows).toHaveCount(2);
@@ -39,11 +39,11 @@ test.describe('Cart', { tag: '@regression' }, () => {
         await expect(firstRow.locator('.cart_quantity')).toHaveText('1');
         await expect(firstRow.locator('.cart_total')).toHaveText(firstProductPrice!);
 
-        const secondRow = cartPage.productRow(secondProductName!);
-        await expect(secondRow).toBeVisible();
-        await expect(secondRow.locator('.cart_price')).toHaveText(secondProductPrice!);
-        await expect(secondRow.locator('.cart_quantity')).toHaveText('1');
-        await expect(secondRow.locator('.cart_total')).toHaveText(secondProductPrice!);
+        const lastRow = cartPage.productRow(lastProductName!);
+        await expect(lastRow).toBeVisible();
+        await expect(lastRow.locator('.cart_price')).toHaveText(lastProductPrice!);
+        await expect(lastRow.locator('.cart_quantity')).toHaveText('1');
+        await expect(lastRow.locator('.cart_total')).toHaveText(lastProductPrice!);
     });
 
     test('cart keeps the quantity chosen on product details page', { tag: '@TC13' }, async ({ mainPage, productDetailsPage, cartPage }) => {

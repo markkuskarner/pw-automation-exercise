@@ -5,11 +5,11 @@ export class ProductsPage {
   readonly allProductsText: Locator;
   readonly productList: Locator;
   readonly firstProduct: Locator;
-  readonly secondProduct: Locator;
+  readonly lastProduct: Locator;
   readonly firstProductName: Locator;
-  readonly secondProductName: Locator;
+  readonly lastProductName: Locator;
   readonly firstProductPrice: Locator;
-  readonly secondProductPrice: Locator;
+  readonly lastProductPrice: Locator;
   readonly firstViewProductButton: Locator;
   readonly searchField: Locator;
   readonly searchButton: Locator;
@@ -22,16 +22,16 @@ export class ProductsPage {
     this.allProductsText = page.getByText('All Products');
     this.productList = page.locator('.product-image-wrapper');
     this.firstProduct = page.locator('.product-image-wrapper').first();
-    this.secondProduct = page.locator('.product-image-wrapper').nth(1);
+    this.lastProduct = page.locator('.product-image-wrapper').last();
     this.firstProductName = this.firstProduct.locator('.productinfo p');
-    this.secondProductName = this.secondProduct.locator('.productinfo p');
+    this.lastProductName = this.lastProduct.locator('.productinfo p');
     this.firstViewProductButton = this.firstProduct.getByRole('link', { name: 'View Product' });
     this.searchField = page.getByPlaceholder('Search Product');
     this.searchButton = page.locator('#submit_search');
     this.contShoppingButton = page.getByRole('button', {name : 'Continue Shopping'});
     this.viewCartButton = page.getByRole('link', { name: 'View Cart' });
     this.firstProductPrice = this.firstProduct.locator('.productinfo h2');
-    this.secondProductPrice = this.secondProduct.locator('.productinfo h2');
+    this.lastProductPrice = this.lastProduct.locator('.productinfo h2');
     this.cartButton = page.locator('#header').getByRole('link', { name: 'Cart' });
   }
 

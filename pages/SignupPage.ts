@@ -69,7 +69,7 @@ export class SignUpPage {
   }
 
   async fillAccountInformation(user: User) {
-    await this.page.getByRole('radio', { name: '${user.title}', exact: true }).check();
+    await this.page.getByRole('radio', { name: `${user.title}.`, exact: true }).check();
     await this.password.fill(user.password);
 
     await this.DOBdaySelect.selectOption(user.birth_date);

@@ -25,7 +25,7 @@ export class CheckoutPage {
   }
 
   async assertAddress(address: Locator, user: User) {
-    await expect(address.locator('.address_firstname')).toHaveText(`${user.title} ${user.firstname} ${user.lastname}`);
+    await expect(address.locator('.address_firstname')).toHaveText(`${user.title}. ${user.firstname} ${user.lastname}`);
     await expect(address.locator('.address_city')).toHaveText(`${user.city} ${user.state} ${user.zipcode}`);
     await expect(address.locator('.address_country_name')).toHaveText(user.country);
     await expect(address.locator('.address_phone')).toHaveText(user.mobile_number);
