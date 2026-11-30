@@ -7,6 +7,8 @@ export class CheckoutPage {
   readonly billingAddress: Locator;
   readonly orderCommentTextArea: Locator;
   readonly placeOrderButton: Locator;
+  readonly deleteButton: Locator;
+  readonly totalOrderAmount: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -14,6 +16,8 @@ export class CheckoutPage {
     this.billingAddress = page.locator('#address_invoice');
     this.orderCommentTextArea = page.locator('textarea[name="message"]');
     this.placeOrderButton = page.getByRole('link', { name: 'Place Order' });
+    this.deleteButton = page.getByRole('link', { name: 'Delete Account' });
+    this.totalOrderAmount = page.locator('tr').filter({ hasText: 'Total Amount' }).locator('.cart_total_price');
   }
 
   async open() {
@@ -21,7 +25,7 @@ export class CheckoutPage {
   }
 
   async assertAddress(address: Locator, user: User) {
-    await expect(address.locator('.address_firstname')).toHaveText(`Mr. ${user.firstname} ${user.lastname}`);
+    await expect(address.locator('.address_firstname')).toHaveText(`${user.title}. ${user.firstname} ${user.lastname}`);
     await expect(address.locator('.address_city')).toHaveText(`${user.city} ${user.state} ${user.zipcode}`);
     await expect(address.locator('.address_country_name')).toHaveText(user.country);
     await expect(address.locator('.address_phone')).toHaveText(user.mobile_number);
