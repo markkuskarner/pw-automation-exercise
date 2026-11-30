@@ -3,6 +3,14 @@ name: Playwright Tests
 # or enables bot protection, so automatic runs on every push would be flaky.
 on:
   workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Test suite to run'
+        type: choice
+        options:
+          - smoke
+          - regression
+        default: smoke
 jobs:
   test:
     timeout-minutes: 60
@@ -17,7 +25,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test
+      run: npm run test:${{ inputs.suite }}
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
