@@ -18,6 +18,7 @@ export class ProductsPage {
   readonly cartButton: Locator;
   readonly productName: Locator;
   readonly productPrice: Locator;
+  readonly viewProductButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -37,6 +38,7 @@ export class ProductsPage {
     this.firstProductPrice = this.firstProduct.locator('.productinfo h2');
     this.lastProductPrice = this.lastProduct.locator('.productinfo h2');
     this.cartButton = page.locator('#header').getByRole('link', { name: 'Cart' });
+    this.viewProductButton = page.getByRole('link', { name: 'View Product' });
   }
 
   async open() {

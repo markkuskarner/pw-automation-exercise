@@ -14,6 +14,7 @@ export class CartPage {
   readonly productPrice: Locator;
   readonly productQuantity: Locator;
   readonly productTotal: Locator;
+  readonly productName: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -26,6 +27,7 @@ export class CartPage {
     this.proceedToCheckoutButton = page.getByText('Proceed To Checkout');
     this.regLogButton = page.getByRole('link', {name: 'Register / Login'});
     this.loginButton = page.getByRole('link', {name: 'Signup / Login'})
+    this.productName = page.locator('.cart_description h4 a');
     this.productPrice = page.locator('.cart_price'); //supposed to be used with productRow method at the beggining
     this.productQuantity = page.locator('.cart_quantity'); //supposed to be used with productRow method at the beggining
     this.productTotal = page.locator('.cart_total'); //supposed to be used with productRow method at the beggining

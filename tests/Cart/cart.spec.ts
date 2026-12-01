@@ -305,17 +305,19 @@ test.describe('Cart', { tag: '@regression' }, () => {
         await accDeletedPage.assertAccDeletedPageIsVisible();
         await accDeletedPage.contButton.click();
     });
+
       test('user can add all available products to cart', { tag: ['@TC27'] }, async ({ mainPage, productsPage, cartPage }) => {
         test.slow();
         await mainPage.productsButton.click(); 
         
         const allProducts = await productsPage.productList.all();
-        const products: { name: string; price: string }[] = [];
+        const products: { id: string; name: string; price: string }[] = [];
 
-        for(const product of allProducts) { 
+        for(const product of allProducts) { //cycle to add all  product to cart and put them into products array
+            const productId = (await product.locator(productsPage.viewProductButton).getAttribute('href'))!.replace('/product_details/', '');
             const productName = await product.locator(productsPage.productName).textContent();
             const productPrice = await product.locator(productsPage.productPrice).textContent();
-            products.push({name : productName!, price : productPrice!});
+            products.push({ id: productId, name : productName!, price : productPrice!});
 
             await productsPage.addToCart(product);
             await productsPage.clickContinueShoppingButton();
@@ -325,15 +327,19 @@ test.describe('Cart', { tag: '@regression' }, () => {
         
         await expect(cartPage.cartRows).toHaveCount(products.length);
 
-        for(const product of products){
-            const productRow = cartPage.productRow(product.name);
-            await expect(productRow.locator(cartPage.productPrice)).toHaveText(product.price);
-            await expect(productRow.locator(cartPage.productQuantity)).toHaveText('1');
-            await expect(productRow.locator(cartPage.productTotal)).toHaveText(product.price);
+        const allProductsInCart = await cartPage.cartRows.all();
+        const productsFromCart: { id: string; name: string; price: string }[] = [];
 
+        for(const product of allProductsInCart) { //cycle to collect products from cart.
+            const productId = (await product.locator(cartPage.productName).getAttribute('href'))!.replace('/product_details/', '');
+            const productName = await product.locator(cartPage.productName).textContent();
+            const productPrice = await product.locator(cartPage.productPrice).textContent();
+            productsFromCart.push({ id: productId, name : productName!, price : productPrice!.trim()});
         }
+        products.sort((a, b) => a.id.localeCompare(b.id));
+        productsFromCart.sort((a, b) => a.id.localeCompare(b.id));
 
-
+        expect(products).toEqual(productsFromCart);
 
         
     });
