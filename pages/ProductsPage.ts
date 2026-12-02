@@ -1,4 +1,6 @@
+import { ProductInfo } from '@data/productDetails';
 import { Page, Locator, expect } from '@playwright/test';
+
 
 export class ProductsPage {
   readonly page: Page;
@@ -56,5 +58,20 @@ export class ProductsPage {
   async addToCart(product: Locator) {
     await product.hover();
     await product.locator('.product-overlay').getByText('Add to cart').click();
+  }
+
+  async getAllProductsMoveInCart(): Promise<ProductInfo[]> {
+    const products: ProductInfo[] = [];
+
+  for(const product of await this.productList.all()) {
+            const productId = (await product.locator(this.viewProductButton).getAttribute('href'))!.replace('/product_details/', '');
+            const productName = await product.locator(this.productName).textContent();
+            const productPrice = await product.locator(this.productPrice).textContent();
+            products.push({ id: productId, name : productName!, price : productPrice!});
+
+            await this.addToCart(product);
+            await this.clickContinueShoppingButton();
+        }
+   return products;
   }
 }
