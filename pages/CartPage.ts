@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { ProductInfo } from '@data/productDetails';
 
 export class CartPage {
   readonly page: Page;
@@ -46,4 +47,17 @@ export class CartPage {
   await this.page.waitForLoadState('load');
   await expect(this.breadcrumbs).toContainText('Shopping Cart');
   }
+
+  async getAllProductsInCart(): Promise<ProductInfo[]> {
+  const productsFromCart: ProductInfo[] = [];
+
+  for(const product of await this.cartRows.all()) { //cycle to collect products from cart.
+            const productId = (await product.locator(this.productName).getAttribute('href'))!.replace('/product_details/', '');
+            const productName = await product.locator(this.productName).textContent();
+            const productPrice = await product.locator(this.productPrice).textContent();
+            productsFromCart.push({ id: productId, name : productName!, price : productPrice!.trim()});
+        }
+
+  return productsFromCart;
+}
 }

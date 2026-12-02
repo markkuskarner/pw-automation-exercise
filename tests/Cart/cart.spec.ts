@@ -4,6 +4,8 @@ import { createCardData } from '@data/cardFactory';
 import { createUserData } from '@data/userFactory';
 import { test, expect } from '@fixtures/fixtures';
 
+const sortById = <T extends { id: string }>(items: T[]): T[] =>  [...items].sort((a, b) => a.id.localeCompare(b.id));
+
 test.describe('Cart', { tag: '@regression' }, () => {
     test.beforeEach(async ({ mainPage }) => {
         await mainPage.open();
@@ -310,36 +312,16 @@ test.describe('Cart', { tag: '@regression' }, () => {
         test.slow();
         await mainPage.productsButton.click(); 
         
-        const allProducts = await productsPage.productList.all();
-        const products: { id: string; name: string; price: string }[] = [];
+        const products = await productsPage.getAllProductsAndMoveInCart();
 
-        for(const product of allProducts) { //cycle to add all  product to cart and put them into products array
-            const productId = (await product.locator(productsPage.viewProductButton).getAttribute('href'))!.replace('/product_details/', '');
-            const productName = await product.locator(productsPage.productName).textContent();
-            const productPrice = await product.locator(productsPage.productPrice).textContent();
-            products.push({ id: productId, name : productName!, price : productPrice!});
-
-            await productsPage.addToCart(product);
-            await productsPage.clickContinueShoppingButton();
-        }
         expect(products.length).toBeGreaterThan(0);
         await productsPage.cartButton.click();
         
         await expect(cartPage.cartRows).toHaveCount(products.length);
 
-        const allProductsInCart = await cartPage.cartRows.all();
-        const productsFromCart: { id: string; name: string; price: string }[] = [];
+        const productsFromCart = await cartPage.getAllProductsInCart();
 
-        for(const product of allProductsInCart) { //cycle to collect products from cart.
-            const productId = (await product.locator(cartPage.productName).getAttribute('href'))!.replace('/product_details/', '');
-            const productName = await product.locator(cartPage.productName).textContent();
-            const productPrice = await product.locator(cartPage.productPrice).textContent();
-            productsFromCart.push({ id: productId, name : productName!, price : productPrice!.trim()});
-        }
-        products.sort((a, b) => a.id.localeCompare(b.id));
-        productsFromCart.sort((a, b) => a.id.localeCompare(b.id));
-
-        expect(products).toEqual(productsFromCart);
+        expect(sortById(products)).toEqual(sortById(productsFromCart));
 
         
     });
