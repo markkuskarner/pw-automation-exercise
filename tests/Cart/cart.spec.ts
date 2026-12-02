@@ -4,6 +4,8 @@ import { createCardData } from '@data/cardFactory';
 import { createUserData } from '@data/userFactory';
 import { test, expect } from '@fixtures/fixtures';
 
+const sortById = <T extends { id: string }>(items: T[]): T[] =>  [...items].sort((a, b) => a.id.localeCompare(b.id));
+
 test.describe('Cart', { tag: '@regression' }, () => {
     test.beforeEach(async ({ mainPage }) => {
         await mainPage.open();
@@ -310,8 +312,7 @@ test.describe('Cart', { tag: '@regression' }, () => {
         test.slow();
         await mainPage.productsButton.click(); 
         
-    
-        const products = await productsPage.getAllProductsMoveInCart();
+        const products = await productsPage.getAllProductsAndMoveInCart();
 
         expect(products.length).toBeGreaterThan(0);
         await productsPage.cartButton.click();
@@ -319,11 +320,8 @@ test.describe('Cart', { tag: '@regression' }, () => {
         await expect(cartPage.cartRows).toHaveCount(products.length);
 
         const productsFromCart = await cartPage.getAllProductsInCart();
-      
-        products.sort((a, b) => a.id.localeCompare(b.id));
-        productsFromCart.sort((a, b) => a.id.localeCompare(b.id));
 
-        expect(products).toEqual(productsFromCart);
+        expect(sortById(products)).toEqual(sortById(productsFromCart));
 
         
     });

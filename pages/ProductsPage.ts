@@ -60,7 +60,7 @@ export class ProductsPage {
     await product.locator('.product-overlay').getByText('Add to cart').click();
   }
 
-  async getAllProductsMoveInCart(): Promise<ProductInfo[]> {
+  async getAllProductsAndMoveInCart(): Promise<ProductInfo[]> {
     const products: ProductInfo[] = [];
 
   for(const product of await this.productList.all()) {
